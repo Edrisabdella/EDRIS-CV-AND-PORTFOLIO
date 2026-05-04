@@ -1,9 +1,11 @@
 # EDRIS-CV-AND-PORTFOLIO
-EDRIS CV AND ALL DOCUMENTS
-	                   Edris Abdella Nuure	
+Edris Abdella Nuure
 Dire Dawa, Ethiopia
-Phone: +251905131051/ +251944676746 |Email: edrisabdella178@gmail.com 
-https://www.linkedin.com/in/edris-abdella-7aa521177
+Phone: +251905131051 / +251944676746
+Email: <engineeredrisabdella@gmail.com>
+<https://www.linkedin.com/in/edris-abdella-7aa521177>
+Portfolio: <https://eng-edris-cv.onrender.com>
+
 
 # Edris Abdella Nuure – Professional CV & Portfolio
 
