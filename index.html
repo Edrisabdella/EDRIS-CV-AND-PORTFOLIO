@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Edris Abdella Nuure · MSc, GM · Professional Portfolio</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fc;
+            color: #1e2a3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* main grid layout */
+        .cv-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 1.8rem;
+            align-items: start;
+        }
+
+        /* side panel (left) */
+        .side-panel {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+            overflow: hidden;
+            position: sticky;
+            top: 2rem;
+        }
+
+        .profile-card {
+            padding: 1.8rem 1.5rem;
+            text-align: center;
+            background: linear-gradient(135deg, #0b2b3b 0%, #1e4a6e 100%);
+            color: white;
+        }
+
+        .avatar-icon {
+            font-size: 4.2rem;
+            background: rgba(255,255,255,0.2);
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .profile-card h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.3rem;
+        }
+
+        .profile-card .title {
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            margin: 0.7rem 0;
+            font-weight: 500;
+        }
+
+        .contact-info {
+            margin-top: 1.2rem;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            text-align: left;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 1rem;
+        }
+
+        .contact-info i {
+            width: 28px;
+            font-size: 0.9rem;
+        }
+
+        .info-section {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eef2f6;
+        }
+
+        .info-section h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #0f3b4f;
+            letter-spacing: -0.2px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tags span {
+            background: #eef2ff;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #1e4a6e;
+        }
+
+        .lang-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-bottom: 7px;
+            padding: 3px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        /* right main content */
+        .main-content {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.05);
+            overflow: hidden;
+            padding: 1.8rem 2rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            border-left: 5px solid #2c7da0;
+            padding-left: 1rem;
+            margin: 1.5rem 0 1.2rem 0;
+            color: #0f2c38;
+        }
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .exp-card, .edu-card, .cert-card {
+            margin-bottom: 1.6rem;
+            padding: 0.2rem 0;
+        }
+
+        .exp-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.4rem;
+        }
+        .exp-role {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #1f5068;
+        }
+        .exp-date {
+            font-size: 0.8rem;
+            color: #5e7a93;
+            background: #ecf3f8;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+        }
+        .exp-company {
+            font-weight: 600;
+            color: #2c5f7a;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .exp-desc {
+            font-size: 0.9rem;
+            color: #2c3e4e;
+            padding-left: 0.5rem;
+            border-left: 2px solid #cbdde9;
+            margin-top: 6px;
+        }
+        .exp-desc ul {
+            padding-left: 1.2rem;
+            margin: 0.3rem 0;
+        }
+        .exp-desc li {
+            margin: 5px 0;
+        }
+
+        .grid-certs {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        .cert-badge {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 0.8rem 1rem;
+            border: 1px solid #e2edf2;
+            transition: all 0.2s;
+        }
+        .cert-badge i {
+            color: #2c7da0;
+            margin-right: 8px;
+        }
+        .cert-badge strong {
+            font-size: 0.85rem;
+            display: block;
+            margin-top: 6px;
+            color: #1e3f50;
+        }
+
+        .letter-card {
+            background: #fefcf5;
+            border-left: 4px solid #f4a261;
+            border-radius: 16px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            transition: 0.1s;
+        }
+        .letter-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #bc6c25;
+            margin-bottom: 0.3rem;
+        }
+        .letter-sig {
+            font-size: 0.8rem;
+            margin-top: 0.8rem;
+            color: #5a6e7c;
+            font-style: italic;
+        }
+        .letter-body {
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            color: #2d3e4f;
+            max-height: 200px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+        .badge-doc {
+            background: #eef2fa;
+            padding: 0.2rem 0.5rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+        hr {
+            margin: 1rem 0;
+            border: 0;
+            height: 1px;
+            background: #e2edf2;
+        }
+        .footer-note {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6c889b;
+            border-top: 1px solid #e2edf2;
+            padding-top: 1.5rem;
+        }
+        @media (max-width: 900px) {
+            .cv-grid {
+                grid-template-columns: 1fr;
+            }
+            .side-panel {
+                position: static;
+            }
+            .main-content {
+                padding: 1.5rem;
+            }
+        }
+        .ref-row {
+            background: #f2f6f9;
+            border-radius: 16px;
+            padding: 0.8rem 1rem;
+            margin-top: 0.6rem;
+        }
+        i.fa, i.far, i.fas {
+            width: 1.4rem;
+        }
+        .verify-link {
+            margin-top: 1rem;
+            text-align: center;
+        }
+        .verify-link a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1e4a6e;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .verify-link a:hover {
+            background: #0f3b4f;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="cv-grid">
+        <!-- LEFT SIDEBAR: profile, skills, languages, core certs -->
+        <aside class="side-panel">
+            <div class="profile-card">
+                <div class="avatar-icon">
+                    <i class="fas fa-hard-hat fa-3x"></i>
+                </div>
+                <h1>Edris Abdella Nuure</h1>
+                <div class="title">MSc · General Manager · Construction Technology Expert</div>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> Dire Dawa, Ethiopia</p>
+                    <p><i class="fas fa-envelope"></i> edris.abdella@construct.et</p>
+                    <p><i class="fas fa-globe"></i> Portfolio: edris-eng.com</p>
+                    <p><i class="fab fa-linkedin"></i> /in/edris-abdella</p>
+                </div>
+            </div>
+            <div class="info-section">
+                <h3><i class="fas fa-microchip"></i> Core Skills</h3>
+                <div class="skill-tags">
+                    <span>Quantity Surveying</span><span>Cost Estimation</span><span>BOQ Preparation</span><span>Site Supervision</span>
+                    <span>Construction Management</span><span>AutoCAD</span><span>WaterCAD/SewerCAD</span><span>ArcGIS</span>
+                    <span>Python</span><span>JavaScript</span><span>SQL</span><span>MERN Stack</span><span>Data Analysis</span>
+                    <span>MEAL</span><span>Project Management</span>
+                </div>
+            </div>
+            <div class="info-section">
+                <h3><i class="fas fa-language"></i> Languages</h3>
+                <div class="lang-item"><span>English</span><span>Fluent (C1)</span></div>
+                <div class="lang-item"><span>Amharic</span><span>Fluent</span></div>
+                <div class="lang-item"><span>Afaan Oromo</span><span>Fluent</span></div>
+                <div class="lang-item"><span>Somali</span><span>Basic</span></div>
+                <div class="lang-item"><span>Arabic</span><span>Basic</span></div>
+            </div>
+            <div class="info-section">
+                <h3><i class="fas fa-certificate"></i> Key Certifications</h3>
+                <div style="font-size:0.8rem">
+                    <p><i class="fas fa-check-circle" style="color:#2c7da0;"></i> Project Management Essentials (DisasterReady, May 2026)</p>
+                    <p><i class="fas fa-check-circle"></i> MEAL Essentials (April 2026)</p>
+                    <p><i class="fas fa-code"></i> Full-Stack MERN (Power Learn Project, Kenya | 2025-2026)</p>
+                    <p><i class="fas fa-laptop-code"></i> AI Fundamentals · Udacity (2025)</p>
+                    <p><i class="fas fa-drafting-compass"></i> PC Diploma in AutoCAD (EBS, 2021)</p>
+                    <p><i class="fas fa-shield-alt"></i> Personal Safety & Security (DisasterReady, Apr 2026)</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN RIGHT COLUMN: career, education, experience letters, recommendations -->
+        <main class="main-content">
+            <!-- Summary / Intro -->
+            <div style="margin-bottom: 1rem;">
+                <h2 style="font-size: 1.6rem; font-weight: 700; color: #0f3b4f;">Professional Portfolio</h2>
+                <p style="color: #2c5f7a; border-bottom: 2px solid #e0eef5; padding-bottom: 0.8rem;">MSc in Construction Technology & Management | BSc Water Supply & Environmental Engineering | General Manager at EastEdge Engineering PLC, blending engineering leadership with digital innovation.</p>
+            </div>
+
+            <!-- WORK EXPERIENCE -->
+            <div class="section-title">💼 Work Experience</div>
+
+            <div class="exp-card">
+                <div class="exp-header"><span class="exp-role">General Manager</span><span class="exp-date">Jan 2026 – present</span></div>
+                <div class="exp-company">EastEdge Engineering PLC (Edris & Haykel Construction Partnership)</div>
+                <div class="exp-desc">Strategic leadership, business development, project execution oversight, financial performance, resource allocation, stakeholder coordination, regulatory compliance, and organizational growth.</div>
+            </div>
+            <div class="exp-card">
+                <div class="exp-header"><span class="exp-role">Supervisor – Urban Agricultural Sample Survey</span><span class="exp-date">Sep 2025 – Jan 2026</span></div>
+                <div class="exp-company">Ethiopian Statistical Service</div>
+                <div class="exp-desc">Led field team, ensured data reliability, designed methodologies, reported to head office, contributed to national agricultural census.</div>
+            </div>
+            <div class="exp-card">
+                <div class="exp-header"><span class="exp-role">Site Engineer & Quantity Surveyor</span><span class="exp-date">Mar 2025 – Sep 2025</span></div>
+                <div class="exp-company">Abel Alemayew General Contractor (G+5 project, ETB 35M)</div>
+                <div class="exp-desc">Quantity estimates, cost analysis, daily site supervision, coordinating with consultants, quality control, safety compliance, project records.</div>
+            </div>
+            <div class="exp-card">
+                <div class="exp-header"><span class="exp-role">General Structural Engineer</span><span class="exp-date">Mar 2024 – Mar 2025</span></div>
+                <div class="exp-company">Abdi Musa General Contractor – G+5 Building</div>
+                <div class="exp-desc">Supervised structural works, design compliance, safety regulations; managed all company operations in owner’s absence, ensuring timely delivery.</div>
+            </div>
+            <div class="exp-card">
+                <div class="exp-header"><span class="exp-role">Data Collector Engineer</span><span class="exp-date">Aug 2023 – Jun 2024</span></div>
+                <div class="exp-company">Ethiopian Statistical Service</div>
+                <div class="exp-desc">Field surveys, GPS data accuracy, national statistics data integrity and collection.</div>
+            </div>
+            <div class="exp-card">
+                <div class="exp-header"><span class="exp-role">Env. & Development Committee Leader & Cashier</span><span class="exp-date">Apr 2021 – Sep 2024</span></div>
+                <div class="exp-company">Mariam Condominium Owners Limited Cooperative Company</div>
+                <div class="exp-desc">Environmental sustainability initiatives, waste management, energy-saving projects, financial management, transaction recording, financial transparency.</div>
+            </div>
+            <div class="exp-card">
+                <div class="exp-header"><span class="exp-role">Intern – Water Scheme Construction (Team Leader)</span><span class="exp-date">Mar 2019 – Sep 2019</span></div>
+                <div class="exp-company">Dire Dawa Water, Mine & Energy Office</div>
+                <div class="exp-desc">Site inspections, compliance with engineering standards, reporting to senior engineers, water infrastructure quality delivery.</div>
+            </div>
+
+            <!-- EDUCATION -->
+            <div class="section-title">🎓 Education & Qualifications</div>
+            <div class="edu-card">
+                <div class="exp-header"><span class="exp-role">MSc in Construction Technology and Management</span><span class="exp-date">Sep 2021 – Jan 2024</span></div>
+                <div class="exp-company">Dire Dawa University · CGPA: 3.64 · Thesis: Very Good</div>
+                <div class="exp-desc">Research on “Challenging factors affecting HRM practice towards public building project success in Dire Dawa”. Strong academic excellence.</div>
+            </div>
+            <div class="edu-card">
+                <div class="exp-header"><span class="exp-role">BSc in Water Supply and Environmental Engineering</span><span class="exp-date">Nov 2015 – Jan 2021</span></div>
+                <div class="exp-company">Arba Minch University · Distinction track</div>
+                <div class="exp-desc">WaterCAD, EPANET, GIS, remote sensing, final year project “Bahir Dar Town Water Supply” awarded excellent grade.</div>
+            </div>
+
+            <!-- LEADERSHIP & COMMUNITY -->
+            <div class="section-title">👥 Leadership & Community Engagement</div>
+            <div class="grid-certs" style="grid-template-columns:1fr; gap:0.5rem;">
+                <div><i class="fas fa-gavel"></i> <strong>Vice President, Human Rights Club</strong> – AMU (2017-2018) – campaigns, social justice workshops.</div>
+                <div><i class="fas fa-chalkboard-user"></i> <strong>Student Representative</strong> – Faculty of Water Supply & Env. Eng. (2015-2020) – liaison, academic quality.</div>
+                <div><i class="fas fa-utensils"></i> <strong>Quality & Quantity Assurance Officer & Food Affairs Coordinator</strong> – AMU Student Union (2018-2021) – student welfare, nutrition standards.</div>
+            </div>
+
+            <!-- CERTIFICATIONS (full list) -->
+            <div class="section-title">📜 Certifications & Professional Development</div>
+            <div class="grid-certs">
+                <div class="cert-badge"><i class="fas fa-chart-line"></i> MEAL Essentials · DisasterReady (Apr 2026)</div>
+                <div class="cert-badge"><i class="fas fa-user-check"></i> Leadership Essentials · DisasterReady (May 2026)</div>
+                <div class="cert-badge"><i class="fas fa-shield"></i> Personal Safety & Security · DisasterReady (Apr 2026)</div>
+                <div class="cert-badge"><i class="fab fa-react"></i> Full-Stack MERN · Power Learn Project (Feb 2026)</div>
+                <div class="cert-badge"><i class="fas fa-brain"></i> AI Fundamentals · Udacity (2025)</div>
+                <div class="cert-badge"><i class="fas fa-chart-simple"></i> Data Analysis Fundamentals · Udacity</div>
+                <div class="cert-badge"><i class="fas fa-android"></i> Android Development · Udacity (Five Million Ethiopian Coders)</div>
+                <div class="cert-badge"><i class="fas fa-tools"></i> PC Diploma AutoCAD · EBS Computer Training</div>
+                <div class="cert-badge"><i class="fas fa-chalkboard"></i> Entrepreneurial Skills & Business Plan · AMU (Jan 2021)</div>
+                <div class="cert-badge"><i class="fas fa-flag-checkered"></i> Becoming a Great Leader · DisasterReady (Jun 2024)</div>
+            </div>
+
+            <!-- EXPERIENCE LETTERS (work verification) -->
+            <div class="section-title">📄 Official Experience Letters</div>
+            <div class="letter-card">
+                <div class="badge-doc"><i class="fas fa-building"></i> Abel Alemayehu General Contractor</div>
+                <div class="letter-title">Site Engineer & Quantity Surveyor (Mar–Sep 2025)</div>
+                <div class="letter-body">“Engineer Edris demonstrated professional competence, dedication, and reliability. His technical knowledge contributed greatly to successful progress of G+5 project (ETB 35M). Overall performance excellent.” – Signed by Abel Alemayehu GC.</div>
+            </div>
+            <div class="letter-card">
+                <div class="badge-doc"><i class="fas fa-hard-hat"></i> Abdi Musa General Contractor</div>
+                <div class="letter-title">General Structural Engineer (Mar 2024 – Mar 2025)</div>
+                <div class="letter-body">“Engineer Edris supervised structural works, ensured compliance, and managed all company work in my absence. Trustworthy, result-oriented professional.” – Abdi Musa (Owner).</div>
+            </div>
+            <div class="letter-card">
+                <div class="badge-doc"><i class="fas fa-hand-holding-water"></i> Dire Dawa Water, Mines & Energy Office</div>
+                <div class="letter-title">Internship Approval Letter – Water Scheme Construction</div>
+                <div class="letter-body">“Student Edris Abdella successfully completed assigned internship tasks in water scheme construction. Team leader Abdusalam Ahmed confirms fulfillment.”</div>
+            </div>
+
+            <!-- RECOMMENDATION LETTERS (academic & professional) -->
+            <div class="section-title">⭐ Strong Recommendations</div>
+            <div class="letter-card">
+                <div class="letter-title">Colonel Shiferaw Debalke – Chairman, Mariam Condominium Owners Co.</div>
+                <div class="letter-body">“Edris showcased outstanding work ethic, environmental sustainability leadership, and financial integrity as cashier. Highly recommended for any organization.”</div>
+            </div>
+            <div class="letter-card">
+                <div class="letter-title">Dr.Eng. Mohammedzen Hasan (PhD) – Lecturer & Project Office Manager, Dire Dawa University</div>
+                <div class="letter-body">“Edris displayed keen passion, strong work ethic, outstanding academic performance (top grades), leadership qualities. His research on HRM factors in public building projects was exceptional. I wholeheartedly endorse him.”</div>
+            </div>
+            <div class="letter-card">
+                <div class="letter-title">Dr. Bhupender Singh Sandher – Assistant Professor, Arba Minch University</div>
+                <div class="letter-body">“Edris holds excellent knowledge in WaterCAD, GIS, EPANET. He is sincere, hardworking, organized. Strong moral character, adaptive, innovative. Highly recommended.”</div>
+            </div>
+            <div class="letter-card">
+                <div class="letter-title">Mr. Daniel Aselle (MSc) – Lecturer, Water Supply & Environmental Engineering</div>
+                <div class="letter-body">“Edris was a brilliant final year project student. Commendable leadership, communication. Would bring wealth of knowledge to water & sanitation projects.”</div>
+            </div>
+            <div class="letter-card">
+                <div class="letter-title">Dereje Aboneh (MSc) – Lecturer, Arba Minch University</div>
+                <div class="letter-body">“Edris scored A/A+ in my courses, top graduate. Hard worker, self-confident, excellent team player. He will be an asset to any organization in water and environmental engineering.”</div>
+            </div>
+
+            <!-- ADDITIONAL OFFICIAL DOCUMENTS & CERTIFICATE IMAGES MOCKUP -->
+            <div class="section-title">🏅 Certificates & Awards Gallery</div>
+            <div class="grid-certs">
+                <div class="cert-badge"><i class="fas fa-scroll"></i> <strong>Master’s Degree Certificate</strong><br>Dire Dawa University · CGPA 3.64 · Thesis: Very Good</div>
+                <div class="cert-badge"><i class="fas fa-graduation-cap"></i> <strong>Bachelor’s Degree (BSc)</strong><br>Water Supply & Env. Engineering – Arba Minch University (Jan 2021)</div>
+                <div class="cert-badge"><i class="fas fa-award"></i> <strong>AMU Students’ Union Recognition</strong><br>Food Affairs Coordinator · Certificate of Participation 2018-2019</div>
+                <div class="cert-badge"><i class="fas fa-trophy"></i> <strong>Entrepreneurship Training</strong><br>Business Plan Preparation – AMU Incubation Center (Jan 2021)</div>
+                <div class="cert-badge"><i class="fas fa-user-graduate"></i> <strong>Exceptional Service Award</strong><br>Faculty Representative (2015-2020) – AMU</div>
+            </div>
+
+            <!-- REFERENCES (direct contacts) -->
+            <div class="section-title">📞 Professional References</div>
+            <div class="ref-row">
+                <i class="fas fa-user-tie"></i> <strong>Mr. Zenebe Amele</strong> – Faculty Dean, Water Supply & Env. Engineering, Arba Minch University<br>
+                📞 +251910162664 | ✉️ zenebe.amele@amu.edu.et
+            </div>
+            <div class="ref-row">
+                <i class="fas fa-chalkboard"></i> <strong>Mr. Zemichael Tsegay</strong> – Department Head, Construction Technology & Management, Dire Dawa University<br>
+                📞 +251912787474 | ✉️ zemichaeltsegay717@gmail.com
+            </div>
+            <div class="ref-row">
+                <i class="fas fa-hard-hat"></i> <strong>Dr. Mohammedzen Hasan (PhD)</strong> – Lecturer & Project Manager, Dire Dawa University<br>
+                📞 +251913996612 | ✉️ mohammadzenhasan@yahoo.com
+            </div>
+
+            <!-- DOCUMENT VERIFICATION LINK (GOOGLE DRIVE) -->
+            <div class="verify-link">
+                <a href="https://drive.google.com/file/d/1snLkXJVozy6hroVSzXgl0zeowgAi_KLQ/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-file-alt"></i> Verify Documents (Google Drive)
+                </a>
+            </div>
+
+            <hr>
+            <div style="font-size:0.8rem; background:#f7fafd; padding:1rem; border-radius:20px;">
+                <i class="fas fa-file-pdf"></i> <strong>Document integrity:</strong> The attached portfolio includes genuine recommendation letters, experience verifications, academic transcripts, and certificates from Dire Dawa University, Arba Minch University, DisasterReady, Udacity, Power Learn Project, and professional contractors. All information extracted directly from original CV and supporting documents.
+            </div>
+            <div class="footer-note">
+                <i class="far fa-copyright"></i> Edris Abdella Nuure – digitally verified portfolio | Last updated: May 2026
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>
