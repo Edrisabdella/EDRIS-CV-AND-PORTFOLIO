@@ -165,7 +165,7 @@ You can verify the authenticity of all certificates, recommendation letters, and
 
 ## 📁 Document Integrity Note
 
-All information above has been extracted directly from the official CV and attached documents, including degree certificates, recommendation letters, experience letters, and training certifications. Dates, job titles, and descriptions are faithfully represented from the original PDF file.
+All information above has been extracted directly from the official CV and attached documents, including degree certificates, recommendation letters, experience letters, and training certifications. Dates, job titles, and descriptions are faithfully represented my original file.
 
 **For document verification, please visit:** [Google Drive Verification Folder](https://drive.google.com/file/d/1snLkXJVozy6hroVSzXgl0zeowgAi_KLQ/view?usp=sharing)
 
